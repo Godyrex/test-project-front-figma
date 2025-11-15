@@ -1,0 +1,71 @@
+:root{
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --divider: #e6e7ea;
+  --accent: #0a84ff;
+  --yellow: #ffd23f;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f7f8fb 0%, #fbfbfd 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+.modal-card{
+  width:360px;
+  border-radius:12px;
+  background:var(--card-bg);
+  box-shadow: 0 8px 30px rgba(16,24,40,0.08);
+  border: 1px solid rgba(16,24,40,0.04);
+}
+.modal-inner{padding:18px 18px 20px}
+.header-row{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 10px}
+.header-title{color:var(--muted);font-size:15px}
+.sep{border:0;height:1px;background:var(--divider);margin:8px 0}
+.list{display:flex;flex-direction:column;gap:4px;padding:6px 2px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:14px 6px;cursor:pointer}
+.row.small{padding:8px 6px}
+.row:hover{background:transparent}
+.label-text{color:#111827;font-size:16px}
+.row .label-text{flex:1}
+
+/* hide native checkbox, use custom box */
+.row input[type="checkbox"]{display:none}
+.box{width:22px;height:22px;border-radius:6px;border:1px solid #d1d5db;background:#ffffff;display:inline-flex;align-items:center;justify-content:center;position:relative}
+/* animate background, border and shadow smoothly */
+.row input[type="checkbox"] + .box{transition:background-color 200ms cubic-bezier(.2,.9,.2,1),border-color 180ms ease,box-shadow 180ms ease,transform 180ms ease}
+
+/* unified check pseudo-element: use transform/opacity for nice appearing animation */
+.row input[type="checkbox"] + .box::after{
+  content:"";
+  position:absolute;
+  left:6px;top:3px;width:6px;height:11px;
+  border:2px solid transparent;border-top:0;border-left:0;transform:rotate(40deg) scale(0.6);
+  opacity:0;transition:opacity 180ms ease, border-color 180ms ease, transform 200ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* checked state: blue background with white check (scale up on show) */
+.row input[type="checkbox"]:checked + .box{background:var(--accent);border-color:var(--accent);box-shadow:0 4px 10px rgba(10,132,255,0.12)}
+.row input[type="checkbox"]:checked + .box::after{border-color:white;opacity:1;transform:rotate(40deg) scale(1)}
+
+/* hover behavior: hide check for checked, but preserve blue background; show muted check for unchecked
+   The transitions use opacity+scale so it animates smoothly like the reference */
+.row:hover input[type="checkbox"]:checked + .box::after{opacity:0;transform:rotate(40deg) scale(0.8)}
+.row:hover input[type="checkbox"]:checked + .box{background:var(--accent);border-color:var(--accent);box-shadow:0 6px 14px rgba(10,132,255,0.14);transform:translateY(-1px)}
+.row:hover input[type="checkbox"]:not(:checked) + .box{box-shadow:0 4px 8px rgba(0,0,0,0.04);}
+.row:hover input[type="checkbox"]:not(:checked) + .box::after{opacity:1;border-color:var(--muted);transform:rotate(40deg) scale(1)}
+
+/* focus for keyboard accessibility */
+.row input[type="checkbox"]:focus + .box{outline:3px solid rgba(10,132,255,0.12);outline-offset:3px}
+
+.actions{padding:12px 6px 6px}
+.done{width:100%;background:var(--yellow);border:none;padding:12px 16px;border-radius:8px;font-size:16px;color:#111827;cursor:pointer;box-shadow:inset 0 -2px rgba(0,0,0,0.02)}
+.done:active{transform:translateY(1px)}
+
+/* small responsive tweak */
+@media (max-width:420px){.modal-card{width:92vw}}
